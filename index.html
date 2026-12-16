@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>VICE//FIT</title>
+  <meta name="description" content="Fitness- en progressietracker in Vice City HUD-stijl.">
+  <meta name="theme-color" content="#0b0614">
+  <meta name="color-scheme" content="dark">
+
+  <!-- PWA / startscherm -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="VICE//FIT">
+
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true"><div class="sun"></div><div class="grid"></div></div>
+
+  <header class="hud">
+    <div class="hud-top">
+      <div class="logo">VICE<span>//</span>FIT</div>
+      <div class="hud-chips">
+        <span id="hud-live" class="hud-chip live" hidden><i class="dot"></i>LIVE</span>
+        <span id="hud-phase" class="hud-chip phase"></span>
+        <span id="hud-ready" class="hud-chip"></span>
+      </div>
+    </div>
+    <div class="hud-sub"><span id="hud-date"></span><span class="hud-line"></span></div>
+    <div id="gem" class="gem" role="status" aria-live="polite" tabindex="0" title="Tik voor volgend bericht">
+      <span class="gem-icon" aria-hidden="true">◆</span>
+      <span class="gem-label">GEM</span>
+      <span id="gem-text" class="gem-text"></span>
+      <button id="gem-jump" class="gem-jump" hidden aria-label="Ga erheen">→</button>
+      <span id="gem-count" class="gem-count"></span>
+    </div>
+  </header>
+
+  <main id="view" class="view"></main>
+
+  <nav class="tabbar" aria-label="Hoofdnavigatie">
+    <button data-tab="training">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10v4M5 7v10M8 9v6h8V9M19 7v10M22 10v4M8 12h8"/></svg>
+      <span>Training</span>
+    </button>
+    <button data-tab="stats">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M6 16l4-5 4 3 5-7"/></svg>
+      <span>Stats</span>
+    </button>
+    <button data-tab="checkin">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></svg>
+      <span>Check-in</span>
+    </button>
+    <button data-tab="backup">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>
+      <span>Back-up</span>
+    </button>
+  </nav>
+
+  <div id="toast" class="toast" role="alert"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
