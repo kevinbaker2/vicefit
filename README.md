@@ -24,6 +24,7 @@ Bij een nieuwe versie: verhoog `CACHE_VERSION` in `sw.js`.
 | `js/coach.js` | Gem-coach: lijst met regels → berichten met prioriteit. Regel toevoegen = functie toevoegen aan `RULES` |
 | `js/summary.js` | Tekstsamenvatting voor je coach |
 | `js/history.js` | Historisch log sep–dec 2026 (aannames staan bovenin). Wordt bij eerste start één keer samengevoegd |
+| `js/game.js` | Gamification: XP, levels/rangen, Heat-streak, weekmissies, badges — volledig afgeleid uit sessies + check-ins (niets extra opgeslagen) |
 | `js/views/*.js` | Schermen: `render(ctx)` + `onClick/onInput/onChange` |
 | `js/app.js` | Router, HUD, event-delegatie, service-worker-registratie |
 | `tools/make-icons.ps1` | Genereert de PNG-iconen opnieuw |

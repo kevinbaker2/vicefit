@@ -1,6 +1,6 @@
 // Service worker: offline-first app shell.
 // Verhoog CACHE_VERSION bij elke release zodat telefoons de nieuwe bestanden ophalen.
-const CACHE_VERSION = 'vicefit-v2';
+const CACHE_VERSION = 'vicefit-v3';
 
 const APP_SHELL = [
   './',
@@ -15,10 +15,12 @@ const APP_SHELL = [
   './js/ui.js',
   './js/summary.js',
   './js/history.js',
+  './js/game.js',
   './js/views/training.js',
   './js/views/stats.js',
   './js/views/checkin.js',
   './js/views/backup.js',
+  './js/views/rank.js',
   './icons/icon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',

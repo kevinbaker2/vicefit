@@ -10,8 +10,10 @@ import training from './views/training.js';
 import stats from './views/stats.js';
 import checkin from './views/checkin.js';
 import backup from './views/backup.js';
+import rank, { starsHtml } from './views/rank.js';
+import { gamify, diffGame } from './game.js';
 
-const VIEWS = { training, stats, checkin, backup };
+const VIEWS = { training, stats, rank, checkin, backup };
 const store = createStore(localStorageAdapter);
 
 let current = location.hash.slice(1) in VIEWS ? location.hash.slice(1) : 'training';
@@ -69,6 +71,11 @@ function renderHud() {
   document.getElementById('hud-ready').className = 'hud-chip ' + (r == null ? '' : r < 45 ? 'warn' : r >= 75 ? 'good' : '');
   document.getElementById('hud-live').hidden = !session;
 
+  const g = game || (game = gamify(state));
+  document.getElementById('hud-lvl').textContent = `LV ${g.level}`;
+  document.getElementById('hud-xpfill').style.width = `${Math.round(((g.xp - g.levelStart) / (g.levelEnd - g.levelStart)) * 100)}%`;
+  document.getElementById('hud-stars').innerHTML = starsHtml(g.stars);
+
   const msgs = coachMessages(state, session, c);
   if (gemIndex >= msgs.length) gemIndex = 0;
   const m = msgs[gemIndex];
@@ -105,7 +112,33 @@ $view.addEventListener('keydown', (ev) => {
   if (next) { ev.preventDefault(); next.focus(); }
 });
 
-store.subscribe(() => { gemIndex = 0; render(); });
+/* ---------- Gamification: level-ups / badges / missies melden ---------- */
+
+let game = null; // laatst berekende gamify()-uitkomst (cache voor de HUD)
+const gameQueue = [];
+let gameTimer = null;
+
+function pumpGameToasts(delay) {
+  if (gameTimer || !gameQueue.length) return;
+  // Wacht tot de toast van de actie zelf (bv. "Sessie opgeslagen") voorbij is.
+  gameTimer = setTimeout(() => {
+    const m = gameQueue.shift();
+    toast(m.text, m.level);
+    gameTimer = null;
+    pumpGameToasts(2900);
+  }, delay);
+}
+
+store.subscribe(() => {
+  const before = game;
+  game = gamify(store.get());
+  const news = diffGame(before, game);
+  // Bij een grote import niet 10 toasts achter elkaar: samenvatten.
+  gameQueue.push(...(news.length > 3 ? [news[0], { level: 'hype', text: `+${news.length - 1} andere unlocks — check Rank` }] : news));
+  pumpGameToasts(2700);
+  gemIndex = 0;
+  render();
+});
 window.addEventListener('hashchange', () => go(location.hash.slice(1)));
 
 /* ---------- PWA ---------- */
